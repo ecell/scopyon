@@ -12,6 +12,7 @@ dependencies = [
     "hmmlearn>=0.3.3",
     "matplotlib>=3.10.8",
     "numpy>=2.4.0",
+    "pillow>=13.0.0",
     "pint>=0.25.2",
     "pyyaml>=6.0.3",
     "scipy>=1.16.3",
