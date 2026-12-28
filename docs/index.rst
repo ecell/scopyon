@@ -10,7 +10,10 @@ The source code is available at `https://github.com/ecell/scopyon <https://githu
 Prerequisites
 **************
 
-For :code:`scopyon`, Python 3 and its libraries, :code:`numpy`, :code:`scipy`, :code:`matplotlib`, :code:`pyyaml` and :code:`pint`, are required (see also `requirements.txt <https://github.com/ecell/scopyon/blob/docs/requirements.txt>`_). Installation of :code:`scikit-image`, :code:`pillow` and :code:`plotly` is also recommended.
+Scopyon requires Python 3.13 or later. Its dependencies are Pillow 13 or
+later, :code:`hmmlearn`, :code:`matplotlib`, :code:`numpy`, :code:`pint`,
+:code:`pyyaml` and :code:`scipy`. Install :code:`scikit-image` for spot
+detection and :code:`plotly` for interactive plots.
 
 **************
 Installation

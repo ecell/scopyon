@@ -9,6 +9,15 @@ __all__ = ["Image", "Video"]
 
 from scopyon import _plotly, _matplotlib
 
+
+def _is_png(filename):
+    """Check the extension Pillow uses for a path or a named file object."""
+    name = getattr(filename, 'name', filename)
+    if not isinstance(name, (str, bytes, os.PathLike)):
+        return False
+    return os.path.splitext(os.fsdecode(name))[1].lower() in ('.png', '.apng')
+
+
 class Image(object):
 
     PLOTTING = _plotly
@@ -178,8 +187,11 @@ class Image(object):
     def savefig(filename, img, shapes=None):
         """ Save figure.
 
+        For PNG and APNG without annotations, signed 32-bit grayscale
+        values are clipped to the unsigned 16-bit range (0 to 65535).
+
         Args:
-            filename (str): An output file path.
+            filename: An output path or a named binary file.
             img (ndarray): An image data to be shown.
             shapes (list, optional): A list of shapes.
                 shape is a dictionary consisting of `x` (row), `y` (column), `sigma` and `color`.
@@ -197,6 +209,9 @@ class Image(object):
                 row, column, sigma, c = shape['x'], shape['y'], shape['sigma'], shape['color']
                 x, y = column, row  # imshow
                 d.rectangle([(x - sigma, y - sigma), (x + sigma, y + sigma)], outline=c, width=1)
+        elif img.mode == 'I' and _is_png(filename):
+            # Pillow 13 removed the PNG encoder's implicit 16-bit conversion.
+            img = img.convert('I;16')
 
         img.save(filename)
         # import matplotlib.pyplot as plt

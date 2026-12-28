@@ -16,7 +16,9 @@ See [https://scopyon.readthedocs.io/](https://scopyon.readthedocs.io/) for detai
 Requirements
 ------------
 
-For `scopyon`, Python 3 and its libraries, `numpy`, `scipy`, `matplotlib`, `pyyaml` and `pint`, are required. Installation of `scikit-image`, `pillow` and `plotly` is also recommended.
+Scopyon requires Python 3.13 or later. Its dependencies are Pillow 13 or
+later, `hmmlearn`, `matplotlib`, `numpy`, `pint`, `pyyaml` and `scipy`.
+Install `scikit-image` for spot detection and `plotly` for interactive plots.
 
 Installation
 ------------
